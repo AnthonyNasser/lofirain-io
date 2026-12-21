@@ -44,9 +44,9 @@ page also includes robots metadata. This is an unlisted public download, not an
 authenticated page.
 
 To update it, replace `public/downloads/mac/lofirain-mac.zip` with the tested
-Release archive from the sibling app's `output/mac-build/lofirain-mac.zip`, update
+Release archive from the sibling app's versioned folder under `output/mac-build/`, update
 the displayed version if needed, and publish. The current archive contains the
-Apple silicon build for macOS 14+, version 1.7.3. It is development-signed and not
+Apple silicon build for macOS 14+, version 1.9. It is development-signed and not
 notarized; installation guidance is included on the page.
 
 Version 1.6.1 prefetches the next five queued songs and prepares the next player
@@ -60,15 +60,16 @@ and server-verified Premium, and includes all six companions and all song packs.
 The iPhone account/receipt-link update must ship for existing subscribers to
 activate Mac access. Older download URLs redirect to the current ZIP.
 
-It opens directly under its menu bar icon, preserves ambient loops between songs,
-refreshes all ten ambient recordings, and adds an optional desktop companion.
-Timed sessions end with a chime, companion celebration and Take a break / Keep
-listening actions. Mac verification: 46 passing tests; iPhone Simulator and Mac
-Release builds pass. See the sibling app MAC_APP.md for account release dependencies.
+Version 1.9 opens to six one-click activities and a personal card. Settings →
+Sessions lets listeners choose a default and edit the companion, energy, timing
+and background mix for each card. Focus rounds alternate with ambient breaks.
+The download includes five ambient sounds and both phase cues. The remaining
+ten recordings are cached on demand or during the initial library refresh.
+See the sibling app's MAC_APP.md for account release dependencies.
 
 ## Mac sign-in
 
-Version 1.7.3 uses Sign in with Apple in the macOS system authentication
+The Mac preview uses Sign in with Apple in the macOS system authentication
 window. It does not use iPhone pairing or a password form. Live sign-in
 requires the Apple Services ID, OAuth secret, and redirect URL to be
 configured in Supabase. See the sibling app's `MAC_APP.md` for setup.

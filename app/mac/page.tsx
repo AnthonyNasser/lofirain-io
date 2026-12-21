@@ -26,12 +26,13 @@ export default function MacDownloadPage() {
           </p>
           <h1 className="section-title mt-4">A little focus, on your Mac.</h1>
           <p className="lede mt-6">
-            Every cloud companion, every song, and simple focus sessions.
-            Included with LofiRain Premium, right in your menu bar.
+            Pick a session in your menu bar. One click starts the timer,
+            brings in your companion, and plays your music.
           </p>
           <p className="mt-4 text-base text-ink/70">
-            Keep a companion beside you across desktops, and finish each timed
-            session with a quiet little celebration.
+            Try Morning Focus, Inbox Sprint, or Night Reading. In My Session,
+            choose your companion, set your breaks, and mix two background
+            sounds.
           </p>
           <a
             href="/downloads/mac/lofirain-mac.zip"
@@ -54,7 +55,7 @@ export default function MacDownloadPage() {
             Download for Mac
           </a>
           <p className="mt-4 text-sm text-ink/65">
-            Apple silicon · macOS 14 or later · Version 1.7.3
+            Premium required · Apple silicon · macOS 14 or later · Version 1.9
           </p>
           <div className="mt-10 w-full rounded-2xl border border-ink/10 bg-white/70 p-6 text-left sm:p-8">
             <h2 className="text-lg font-bold">Make yourself at home.</h2>
@@ -62,7 +63,8 @@ export default function MacDownloadPage() {
               <li>Open the downloaded ZIP.</li>
               <li>Move lofirain to your Applications folder, then open it.</li>
               <li>Choose Sign in with Apple.</li>
-              <li>Choose a companion and start a session from the menu bar.</li>
+              <li>Click a session card to start. The first suggestion changes with the time of day.</li>
+              <li>To pin a default or customize a card, open Settings → Sessions.</li>
             </ol>
             <p className="mt-5 text-sm text-ink/75">
               An active Premium subscription is required. Use the same Apple
