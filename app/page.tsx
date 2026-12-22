@@ -3,257 +3,210 @@ import Link from "next/link";
 import HomeNav from "./components/HomeNav";
 import { AppStoreButton } from "./appStore";
 
-type Cloud = {
-  id: string;
-  name: string;
-  unlock: string;
-};
-
-// Unlock rules mirror UnlockCatalog in the iOS app.
-const clouds: Cloud[] = [
-  { id: "mallow", name: "Mallow", unlock: "Free from your first session" },
-  { id: "momo", name: "Momo", unlock: "Listen on 3 different days" },
-  { id: "kumo", name: "Kumo", unlock: "Finish 4 Study or Focus timers" },
-  { id: "pip", name: "Pip", unlock: "Try all three listening modes" },
-  { id: "neo", name: "Neo", unlock: "Finish 3 sessions after 10pm" },
-  { id: "purrple-cat", name: "Purrple Cat", unlock: "Comes with Premium" },
+const companions = [
+  { id: "mallow", name: "Mallow", music: "Warm chillhop" },
+  { id: "kumo", name: "Kumo", music: "Jazz for studying" },
+  { id: "momo", name: "Momo", music: "Gentle koto" },
+  { id: "pip", name: "Pip", music: "Dusty soul records" },
+  { id: "neo", name: "Neo", music: "Deep focus beats" },
+  { id: "purrple-cat", name: "Purrple Cat", music: "Mellow lofi" },
 ];
 
-type Band = {
-  id: string;
-  name: string;
-  room: string;
-  title: string;
-  body: string;
-  unlock: string;
-  screen: string;
-  screenAlt: string;
+const screenshots = {
+  focus: "Mallow in a purple beanie above the Morning Focus timer, with 24:56 left in round one",
+  sessions: "Morning Focus, My Session, Inbox Sprint, Power Walk, and Sketch Time cards with timers and play buttons",
+  companions: "The six illustrated companions with Mallow selected",
+  custom: "A session called Write one page with Focus energy, rain, seven minutes of priming, and a 25-minute work block",
+  mixing: "Rain and Ocean playing together with the balance set toward Rain",
+  break: "Purrple Cat curled up above a five-minute break timer",
 };
 
-const bands: Band[] = [
-  {
-    id: "kumo",
-    name: "Kumo",
-    room: "Kumo’s Reading Room",
-    title: "Settle into study.",
-    body: "A quiet scholar who thinks best to jazz lofi and turning pages. Rain streaks down past the library windows while you read.",
-    unlock: "Unlock Kumo by finishing 4 Study or Focus timers.",
-    screen: "/screens/kumo.webp",
-    screenAlt:
-      "Kumo, a cloud in a knit hat and glasses, playing Shelving Cart in Kumo’s Reading Room",
-  },
-  {
-    id: "pip",
-    name: "Pip",
-    room: "Pip’s Record Shop",
-    title: "Slow down a little.",
-    body: "A crate digger in a flat cap, spinning dusty soul off worn 45s. Leaves drift around the shop at 60 BPM.",
-    unlock: "Unlock Pip by trying Relax, Focus, and Study.",
-    screen: "/screens/pip.webp",
-    screenAlt:
-      "Pip, a golden cloud in a flat cap, playing Dust Sleeve in Pip’s Record Shop",
-  },
-  {
-    id: "neo",
-    name: "Neo",
-    room: "Neo’s Signal Bank",
-    title: "Your coding soundtrack.",
-    body: "A calm signal runner locked into one deep-focus channel. Built for long stretches in the editor after everyone else logs off.",
-    unlock: "Unlock Neo by finishing 3 sessions after 10pm.",
-    screen: "/screens/neo.webp",
-    screenAlt:
-      "Neo, a cloud in small sunglasses, playing Clean Room II in Neo’s Signal Bank",
-  },
-  {
-    id: "momo",
-    name: "Momo",
-    room: "Momo’s Tea Service",
-    title: "Sip. Listen. Unwind.",
-    body: "A soft-spoken host who keeps the kettle on and the koto playing. Ripples spread out slowly while the tea steeps.",
-    unlock: "Unlock Momo by listening on 3 different days.",
-    screen: "/screens/momo.webp",
-    screenAlt: "Momo, a pink cloud, playing Kettle Song in Momo’s Tea Service",
-  },
-  {
-    id: "purrple-cat",
-    name: "Purrple Cat",
-    room: "Purrple’s Playlist",
-    title: "Find your focus.",
-    body: "A starry-eyed dreamer curled up with mellow lofi, hand-picked from the Purrple Cat catalog. Planets orbit while the timer runs.",
-    unlock: "Purrple Cat comes with LofiRain Premium.",
-    screen: "/screens/purrple.webp",
-    screenAlt:
-      "Purrple Cat holding a star, playing Sky Lake from Purrple’s Playlist",
-  },
-];
+function Phone({ screen }: { screen: keyof typeof screenshots }) {
+  return (
+    <Image
+      src={`/ios-1.9/${screen}.webp`}
+      alt={screenshots[screen]}
+      width={864}
+      height={1776}
+      sizes="(max-width: 440px) 72vw, 312px"
+      className="phone"
+      loading={screen === "focus" ? "eager" : "lazy"}
+    />
+  );
+}
 
 export default function Home() {
   return (
     <main>
       <header className="hero">
         <HomeNav />
-        <div className="hero-inner">
-          <h1 className="display">
-            Lofi with a cloud
-            <br />
-            for company.
-          </h1>
-          <p className="lede">
-            Pick a companion, set a timer, and hold to play. Each cloud brings
-            its own music and its own sky. Add rain if you want it.
-          </p>
-          <AppStoreButton />
-        </div>
-
-        <ul className="cloud-row" aria-label="The clouds">
-          {clouds.map((cloud, i) => (
-            <li key={cloud.id} style={{ "--i": i } as React.CSSProperties}>
-              <a href={cloud.id === "mallow" ? "#session" : `#${cloud.id}`}>
-                <Image
-                  src={`/companions/${cloud.id}.webp`}
-                  alt=""
-                  width={560}
-                  height={560}
-                  sizes="150px"
-                  loading="eager"
-                />
-                <span className="cloud-name">{cloud.name}</span>
-                <span className="cloud-unlock">{cloud.unlock}</span>
+        <div className="split hero-split">
+          <div className="hero-inner">
+            <h1 className="display">
+              Lofi for
+              <br />
+              deep focus.
+            </h1>
+            <p className="lede">
+              Tap Morning Focus for 25 minutes of lofi, soft rain, and a little
+              cloud for company.
+            </p>
+            <div className="hero-actions">
+              <AppStoreButton />
+              <a href="#session" className="explore">
+                Explore sessions <span aria-hidden="true">↓</span>
               </a>
-            </li>
-          ))}
-        </ul>
+            </div>
+            <ul className="cloud-row" aria-label="Meet the companions">
+              {companions.map((cloud, i) => (
+                <li key={cloud.id} style={{ "--i": i } as React.CSSProperties}>
+                  <a href={`#${cloud.id}`}>
+                    <Image
+                      src={`/ios-1.9/${cloud.id}.webp`}
+                      alt=""
+                      width={432}
+                      height={432}
+                      sizes="90px"
+                    />
+                    <span>{cloud.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Phone screen="focus" />
+        </div>
       </header>
 
-      <section id="session" className="session" aria-labelledby="session-title">
+      <section id="session" className="band" aria-labelledby="session-title">
         <div className="split">
-          <Image
-            src="/screens/session.webp"
-            alt="Mallow in headphones on the session screen, with Urban sound and a 30 minute timer selected"
-            width={720}
-            height={1491}
-            sizes="330px"
-            className="phone"
-          />
+          <Phone screen="sessions" />
           <div className="split-copy">
-            <h2 id="session-title" className="section-title">
-              Tune your session.
-            </h2>
-            <p className="lede">
-              Mallow starts you off. Everything you need is on one screen, and
-              it stays out of your way once the music starts.
+            <h2 id="session-title" className="section-title">One tap to start.</h2>
+            <p className="band-body">
+              Pick from ten sessions. Each card has its own music, background
+              sound, companion, and timer. Tap one and you’re in.
             </p>
-            <ol className="steps">
-              <li>
-                <strong>Set the energy</strong>
-                <span>Slide from Chill to High Energy. The music follows.</span>
-              </li>
-              <li>
-                <strong>Add some weather</strong>
-                <span>Layer rain, city, or nature under the track.</span>
-              </li>
-              <li>
-                <strong>Pick a length</strong>
-                <span>15, 30, or 60 minutes.</span>
-              </li>
-              <li>
-                <strong>Hold the cloud to play</strong>
-                <span>Put the phone down and get to it.</span>
-              </li>
-            </ol>
+            <dl className="session-examples">
+              <div><dt>Inbox Sprint</dt><dd>15 min · Urban</dd></div>
+              <div><dt>First Draft</dt><dd>35 min · Nature</dd></div>
+              <div><dt>Evening Study</dt><dd>50 min · Fire</dd></div>
+            </dl>
+            <p className="band-note">
+              The first suggestion changes with the time of day. Set a default
+              in Settings to keep your favorite on top.
+            </p>
           </div>
         </div>
       </section>
 
-      {bands.map((band, i) => (
-        <section
-          key={band.id}
-          id={band.id}
-          className="band"
-          data-cloud={band.id}
-          aria-labelledby={`${band.id}-title`}
-        >
-          <div className={i % 2 === 0 ? "split flip" : "split"}>
-            <Image
-              src={band.screen}
-              alt={band.screenAlt}
-              width={720}
-              height={1491}
-              sizes="330px"
-              className="phone"
-            />
-            <div className="split-copy">
-              <p className="band-who">
-                <Image
-                  src={`/companions/${band.id}.webp`}
-                  alt=""
-                  width={560}
-                  height={560}
-                  sizes="56px"
-                />
-                <span>
-                  {band.name}
-                  <small>{band.room}</small>
-                </span>
-              </p>
-              <h2 id={`${band.id}-title`} className="band-title">
-                {band.title}
-              </h2>
-              <p className="band-body">{band.body}</p>
-              <p className="band-unlock">
-                <LockIcon />
-                {band.unlock}
-              </p>
-            </div>
+      <section id="companions" className="band" aria-labelledby="companions-title">
+        <div className="split flip">
+          <Phone screen="companions" />
+          <div className="split-copy">
+            <h2 id="companions-title" className="section-title">Pick your companion.</h2>
+            <p className="band-body">
+              Each cloud has its own record collection. Start with Mallow for
+              free, or meet the other five with Premium.
+            </p>
+            <dl className="companion-music">
+              {companions.map((cloud) => (
+                <div key={cloud.id} id={cloud.id}>
+                  <dt>{cloud.name}</dt>
+                  <dd>{cloud.music}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        </section>
-      ))}
+        </div>
+      </section>
+
+      <section id="custom" className="band" aria-labelledby="custom-title">
+        <div className="split">
+          <Phone screen="custom" />
+          <div className="split-copy">
+            <h2 id="custom-title" className="section-title">Make it yours.</h2>
+            <p className="band-body">
+              Tap the pencil on My Session and name it after a small goal,
+              like “Write one page.” Pick your companion and set the pace
+              with Chill, Focus, Routine, or Boost.
+            </p>
+            <p className="band-body">
+              Choose how long to work and rest. Turn on Priming for a few
+              minutes of background sound before the music starts.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="mix" className="band" aria-labelledby="mix-title">
+        <div className="split flip">
+          <Phone screen="mixing" />
+          <div className="split-copy">
+            <h2 id="mix-title" className="section-title">Blend rain and waves.</h2>
+            <p className="band-body">
+              Open Background sound to hear rain, a busy street, nature, or a
+              crackling fire. Leave it off for music alone.
+            </p>
+            <p className="band-body">
+              With Premium, tap Add a sound to layer ocean waves under the rain.
+              Slide the balance toward the sound you want to hear more of.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="breaks" className="band" aria-labelledby="breaks-title">
+        <div className="split">
+          <Phone screen="break" />
+          <div className="split-copy">
+            <h2 id="breaks-title" className="section-title">Breaks built in.</h2>
+            <p className="band-body">
+              When the chime sounds, the music pauses and the rain keeps
+              falling. Stretch, refill your mug, or rest your eyes. The next
+              round starts on its own.
+            </p>
+            <p className="band-note">
+              Night Reading pairs a 30-minute read with a five-minute break.
+              Purrple Cat joins you with Premium.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="progress" aria-labelledby="progress-title">
         <div className="progress-inner">
           <div>
             <h2 id="progress-title" className="section-title">
-              Sit longer, unlock more.
+              A new sky for Mallow.
             </h2>
             <p className="lede">
-              LofiRain counts your streak, your sessions, and your minutes.
-              Staying with it is how you open new clouds and new skies.
+              As you listen, you can earn more music and illustrated
+              backgrounds for Mallow. Check your listening history in Settings
+              to see how your week adds up.
             </p>
-            <p
-              className="stat-pill"
-              aria-label="Example stats: 3 day streak, 8 sessions, 240 minutes"
-            >
-              <span>
-                <FlameIcon />3
-              </span>
-              <span>
-                <CheckIcon />8
-              </span>
-              <span>
-                <ClockIcon />
-                240m
-              </span>
-            </p>
+            <AppStoreButton />
           </div>
           <div className="progress-grid">
             <div>
               <h3>Seven visualizers</h3>
               <p>
-                Earn them with 30-minute sittings. Any cloud can wear any of
-                them, in its own colors.
+                Start with Pulse Ring. Listen for 30 minutes at a time to earn
+                more patterns, each in your companion’s colors.
               </p>
             </div>
             <div>
-              <h3>Premium opens everything</h3>
+              <h3>What Premium adds</h3>
               <p>
-                Every cloud, visualizer, and background at once, including
-                Purrple Cat. Anything you earned stays yours.
+                Get all six companions, every visualizer and background, and
+                the option to mix two ambient sounds.
               </p>
             </div>
             <div>
               <h3>No account needed</h3>
               <p>
-                Sign in only if you want your progress on more than one device.
+                Start listening as a guest. Sign in to sync your progress
+                across devices.
               </p>
             </div>
           </div>
@@ -320,69 +273,5 @@ function Footer() {
         </nav>
       </div>
     </footer>
-  );
-}
-
-function LockIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="4.5" y="10.5" width="15" height="10" rx="3" />
-      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
-    </svg>
-  );
-}
-
-function FlameIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      fill="currentColor"
-    >
-      <path d="M12 2c.6 3.2-1.9 4.9-3.4 7A6.8 6.8 0 0 0 7 13.3 5 5 0 0 0 12 22a5.6 5.6 0 0 0 5.7-5.6c0-3.1-1.9-4.4-2.8-6.6-.5 1.4-1.3 2.3-2.4 2.8.6-3.4.2-7-.5-10.6Z" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" fill="currentColor" />
-      <path
-        d="m7.5 12.3 3 3 6-6.3"
-        fill="none"
-        stroke="#15101f"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ClockIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" fill="currentColor" />
-      <path
-        d="M12 7v5l3 2"
-        fill="none"
-        stroke="#15101f"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-    </svg>
   );
 }

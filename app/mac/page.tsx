@@ -15,11 +15,11 @@ export default function MacDownloadPage() {
         <LegalHomeLink />
         <section className="mx-auto flex max-w-xl flex-col items-center py-12 text-center sm:py-16">
           <Image
-            src="/companions/mallow.webp"
+            src="/ios-1.9/mallow.webp"
             alt="Mallow, your cloud companion"
             width={180}
             height={180}
-            priority
+            loading="eager"
           />
           <p className="mt-6 text-sm font-bold uppercase tracking-widest text-ink/60">
             Mac preview

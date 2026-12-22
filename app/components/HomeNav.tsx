@@ -18,7 +18,7 @@ export default function HomeNav() {
   return (
     <nav className="site-nav" aria-label="Main">
       <Link href="/" className="wordmark">
-        <Image src="/brand/lofi-rain-icon.png" alt="" width={34} height={34} />
+        <Image src="/ios-1.9/icon.png" alt="" width={34} height={34} />
         LofiRain
       </Link>
 

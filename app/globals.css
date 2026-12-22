@@ -1,9 +1,6 @@
 @import "tailwindcss";
 
-/*
- * LofiRain: pale companion skies around dark app screens.
- * Each companion band sets its own --tint-top / --tint / --deep.
- */
+/* LofiRain shares its paper colors with the iPhone session screens. */
 :root {
   color-scheme: light;
   --sky-top: #f6f1fd;
@@ -12,9 +9,7 @@
   --ink-soft: rgb(48 16 70 / 0.74);
   --ink-faint: rgb(48 16 70 / 0.14);
   --night: #15101f;
-  --night-raised: #211a2e;
   --violet: #8b6fe0;
-  --violet-soft: #c9b8f7;
   --paper: #fdfbff;
 }
 
@@ -62,7 +57,6 @@ a {
 /* ---------- Type ---------- */
 
 .display,
-.band-title,
 .section-title {
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -74,7 +68,6 @@ a {
   font-size: clamp(3rem, 9vw, 6.25rem);
 }
 
-.band-title,
 .section-title {
   font-size: clamp(2.5rem, 6vw, 4.25rem);
 }
@@ -253,309 +246,271 @@ a {
   letter-spacing: -0.01em;
 }
 
+/* ---------- Screens ---------- */
+
+.split {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  margin: 0 auto;
+  max-width: 68rem;
+  gap: clamp(36px, 6vw, 72px);
+  padding: clamp(60px, 7vw, 96px) clamp(20px, 4vw, 32px);
+}
+
+.split-copy,
+.hero-inner {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.phone {
+  width: min(72vw, 312px);
+  height: auto;
+  filter: drop-shadow(0 22px 22px rgb(21 16 31 / 0.22));
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
-  position: relative;
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky) 100%);
-  overflow: hidden;
+  background:
+    linear-gradient(180deg, #faf7ffb0, #e6d9fd70),
+    url("/ios-1.9/paper.webp") center 48% / 100% 100% no-repeat,
+    var(--sky);
+}
+
+.hero-split {
+  padding-block: clamp(32px, 5vw, 64px) clamp(52px, 7vw, 90px);
 }
 
 .hero-inner {
-  margin: 0 auto;
-  display: flex;
-  max-width: 72rem;
-  flex-direction: column;
-  align-items: center;
-  padding: clamp(32px, 7vw, 88px) 16px 0;
   text-align: center;
 }
 
 .hero-inner .lede {
-  margin-top: 24px;
+  max-width: 28rem;
+  margin: 24px auto 0;
   text-wrap: balance;
 }
 
-.hero-inner .app-store-button {
-  margin-top: 32px;
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  margin-top: 30px;
 }
 
-/* The six clouds, sitting on the horizon of the hero. */
+.explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.explore:hover {
+  text-decoration: underline;
+}
+
 .cloud-row {
-  margin: clamp(48px, 8vw, 88px) auto 0;
   display: grid;
-  width: 100%;
-  max-width: 68rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 12px;
-  padding: 0 16px clamp(48px, 7vw, 80px);
+  max-width: 34rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 36px auto 0;
   list-style: none;
-}
-
-@media (min-width: 900px) {
-  .cloud-row {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
+  line-height: 1.25;
+  font-size: clamp(0.75rem, 1.2vw, 0.875rem);
+  font-weight: 700;
 }
 
 .cloud-row a {
   display: grid;
   justify-items: center;
-  gap: 6px;
-  border-radius: 20px;
-  padding: 6px 4px 10px;
   text-align: center;
-  color: var(--ink);
 }
 
 .cloud-row img {
-  width: min(100%, 150px);
+  width: 100%;
   height: auto;
-  filter: drop-shadow(0 14px 18px rgb(48 16 70 / 0.18));
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 5px 5px rgb(48 16 70 / 0.14));
 }
 
-.cloud-row a:hover img {
-  transform: translateY(-5px);
+/* ---------- Session features ---------- */
+
+.band {
+  background: linear-gradient(180deg, var(--tint-top), var(--tint));
+  color: var(--deep);
 }
 
-.cloud-name {
-  font-size: 1.0625rem;
+#session {
+  --tint-top: #f3f8fd;
+  --tint: #dcedfc;
+  --deep: #193657;
+}
+
+#companions {
+  --tint-top: #fdf4f6;
+  --tint: #fce0eb;
+  --deep: #542239;
+}
+
+#custom {
+  --tint-top: #fdfaf3;
+  --tint: #fcf1db;
+  --deep: #5d3219;
+}
+
+#mix {
+  --tint-top: #f4fdf8;
+  --tint: #d7f6ee;
+  --deep: #123f3f;
+}
+
+#breaks {
+  --tint-top: #fbf4fe;
+  --tint: #efdef9;
+  --deep: #472044;
+}
+
+.band-body {
+  margin-top: 22px;
+  max-width: 30rem;
+  font-size: clamp(1.125rem, 2vw, 1.3125rem);
+  line-height: 1.55;
+  opacity: 0.85;
+  text-wrap: pretty;
+}
+
+.band-note {
+  margin-top: 24px;
+  max-width: 28rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.session-examples {
+  margin-top: 25px;
+  max-width: 28rem;
+}
+
+.session-examples div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(25 54 87 / 0.18);
+}
+
+.band dt {
   font-weight: 800;
-  letter-spacing: -0.015em;
 }
 
-.cloud-unlock {
-  max-width: 11rem;
-  font-size: 0.8125rem;
-  line-height: 1.35;
-  color: var(--ink-soft);
+.band dd {
+  opacity: 0.8;
 }
 
-/* Page-load moment: headline settles, then the clouds float up one by one. */
+.companion-music {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.companion-music div {
+  scroll-margin-top: 40vh;
+}
+
+.companion-music div:target {
+  background: rgb(255 255 255 / 0.65);
+  box-shadow: 0 0 0 8px rgb(255 255 255 / 0.65);
+  border-radius: 6px;
+}
+
+@media (max-width: 899px) {
+  .band .phone {
+    order: 2;
+  }
+
+  .hero-actions .explore {
+    display: none;
+  }
+
+  .hero-split {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 540px) {
+  .cloud-row {
+    max-width: 22rem;
+    margin-top: 26px;
+  }
+
+  .cloud-row span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .hero {
+    background-size: cover;
+  }
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .split.flip,
+  .hero-split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+
+  .split.flip .phone {
+    order: 2;
+  }
+
+  .hero-inner {
+    text-align: left;
+  }
+
+  .hero-inner .lede {
+    margin-inline: 0;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .hero-inner > * {
-    animation: settle 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  .cloud-row img {
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .hero-inner > :nth-child(2) {
-    animation-delay: 80ms;
-  }
-
-  .hero-inner > :nth-child(3) {
-    animation-delay: 160ms;
+  .cloud-row a:hover img {
+    transform: translateY(-5px);
   }
 
   .cloud-row li {
-    animation: float-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(260ms + var(--i) * 90ms);
-  }
-}
-
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+    animation: float-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(180ms + var(--i) * 80ms);
   }
 }
 
 @keyframes float-in {
   from {
     opacity: 0;
-    transform: translateY(36px);
+    transform: translateY(18px);
   }
 }
 
-/* ---------- Phones ---------- */
-
-.phone {
-  width: min(78vw, 330px);
-  height: auto;
-  filter: drop-shadow(0 30px 40px rgb(21 16 31 / 0.28));
-}
-
-/* ---------- Session ---------- */
-
-.session {
-  background: linear-gradient(180deg, var(--sky) 0%, var(--sky-top) 100%);
-}
-
-.split {
-  margin: 0 auto;
-  display: grid;
-  max-width: 68rem;
-  align-items: center;
-  justify-items: center;
-  gap: 48px;
-  padding: clamp(64px, 10vw, 128px) 16px;
-}
-
-@media (min-width: 640px) {
-  .split {
-    padding-inline: 32px;
-  }
-}
-
-@media (min-width: 900px) {
-  .split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 72px;
-  }
-
-  .split.flip > :first-child {
-    order: 2;
-  }
-}
-
-.split-copy {
-  width: 100%;
-  max-width: 34rem;
-}
-
-.split-copy .lede {
-  margin-top: 20px;
-}
-
-.steps {
-  margin-top: 36px;
-  display: grid;
-  gap: 22px;
-  list-style: none;
-  counter-reset: step;
-}
-
-.steps li {
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 2px 16px;
-  counter-increment: step;
-}
-
-.steps li::before {
-  content: counter(step);
-  grid-row: span 2;
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border-radius: 999px;
-  background: var(--violet);
-  color: #fff;
-  font-weight: 800;
-}
-
-.steps strong {
-  font-size: 1.1875rem;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-}
-
-.steps span {
-  color: var(--ink-soft);
-}
-
-/* The hero already carries bottom padding; don't double it. */
-.session .split {
-  padding-top: clamp(16px, 4vw, 48px);
-}
-
-/* ---------- Companion bands ---------- */
-
-.band {
-  --tint-top: var(--sky-top);
-  --tint: var(--sky);
-  --deep: var(--ink);
-  background: linear-gradient(180deg, var(--tint-top) 0%, var(--tint) 100%);
-  color: var(--deep);
-  scroll-margin-top: 0;
-}
-
-.band[data-cloud="kumo"] {
-  --tint-top: #f3f8fd;
-  --tint: #dcedfc;
-  --deep: #122f51;
-}
-
-.band[data-cloud="pip"] {
-  --tint-top: #fdfaf3;
-  --tint: #fcf1db;
-  --deep: #533614;
-}
-
-.band[data-cloud="neo"] {
-  --tint-top: #f4fdf8;
-  --tint: #ddfbea;
-  --deep: #11412a;
-}
-
-.band[data-cloud="momo"] {
-  --tint-top: #fdf4f6;
-  --tint: #fce0e7;
-  --deep: #5f263c;
-}
-
-.band[data-cloud="purrple-cat"] {
-  --tint-top: #f6f1fd;
-  --tint: #e3d5fd;
-  --deep: #301046;
-}
-
-.band-who {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 1.0625rem;
-  font-weight: 700;
-}
-
-.band-who img {
-  width: 56px;
-  height: auto;
-  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.14));
-}
-
-.band-who span {
-  display: grid;
-  line-height: 1.2;
-}
-
-.band-who small {
-  font-size: 0.875rem;
-  font-weight: 500;
-  opacity: 0.72;
-}
-
-.band .band-title {
-  margin-top: 24px;
-}
-
-.band-body {
-  margin-top: 20px;
-  max-width: 30rem;
-  font-size: clamp(1.125rem, 2vw, 1.3125rem);
-  line-height: 1.5;
-  opacity: 0.82;
-  text-wrap: pretty;
-}
-
-.band-unlock {
-  margin-top: 28px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid color-mix(in srgb, var(--deep) 18%, transparent);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.55);
-  padding: 8px 16px 8px 12px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.band-unlock svg {
-  flex: 0 0 18px;
-}
-
-/* ---------- Progress (the one dark section, like the app itself) ---------- */
+/* ---------- Progress ---------- */
 
 .progress {
   background: var(--night);
@@ -583,31 +538,14 @@ a {
   color: rgb(243 238 252 / 0.72);
 }
 
-.stat-pill {
-  margin-top: 40px;
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  border-radius: 999px;
-  background: var(--night-raised);
-  padding: 10px 6px;
-  font-size: 1.0625rem;
-  font-weight: 700;
+.progress .app-store-button {
+  margin-top: 30px;
+  background: var(--paper);
+  color: var(--night);
 }
 
-.stat-pill span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 16px;
-}
-
-.stat-pill span + span {
-  border-left: 1px solid rgb(255 255 255 / 0.16);
-}
-
-.stat-pill svg {
-  color: var(--violet-soft);
+.progress .app-store-small {
+  color: var(--ink-soft);
 }
 
 .progress-grid {
