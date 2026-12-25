@@ -26,8 +26,11 @@ const initialValues: FormValues = {
   confirm: false,
 };
 
-export function TakedownForm() {
-  const [values, setValues] = useState(initialValues);
+export function TakedownForm({ privacyOnly = false }: { privacyOnly?: boolean }) {
+  const defaults: FormValues = privacyOnly
+    ? { ...initialValues, inquiryType: "privacy" }
+    : initialValues;
+  const [values, setValues] = useState(defaults);
   const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
@@ -56,7 +59,7 @@ export function TakedownForm() {
         throw new Error(result?.error || "Unable to send request.");
       }
 
-      setValues(initialValues);
+      setValues(defaults);
       setStatus("sent");
       setStatusMessage("Message sent. We will review the details you provided.");
     } catch (error) {
@@ -71,28 +74,30 @@ export function TakedownForm() {
 
   return (
     <form className="takedown-form" onSubmit={handleSubmit}>
-      <label>
-        What can we help with?
-        <select
-          required
-          value={values.inquiryType}
-          onChange={(event) =>
-            updateValue(
-              "inquiryType",
-              event.target.value as FormValues["inquiryType"],
-            )
-          }
-        >
-          <option value="takedown">Artist, rights-holder, or takedown request</option>
-          <option value="privacy">Privacy question or rights request</option>
-          <option value="terms">Terms or legal inquiry</option>
-          <option value="other">Other inquiry</option>
-        </select>
-      </label>
+      {!privacyOnly && (
+        <label>
+          What can we help with?
+          <select
+            required
+            value={values.inquiryType}
+            onChange={(event) =>
+              updateValue(
+                "inquiryType",
+                event.target.value as FormValues["inquiryType"],
+              )
+            }
+          >
+            <option value="takedown">Artist, rights-holder, or takedown request</option>
+            <option value="privacy">Privacy question or rights request</option>
+            <option value="terms">Terms or legal inquiry</option>
+            <option value="other">Other inquiry</option>
+          </select>
+        </label>
+      )}
 
       <div className="field-grid">
         <label>
-          Your legal name
+          {values.inquiryType === "privacy" ? "Your name" : "Your legal name"}
           <input
             required
             value={values.name}
@@ -171,7 +176,9 @@ export function TakedownForm() {
           placeholder={
             values.inquiryType === "takedown"
               ? "Tell us which track should be reviewed or removed and why."
-              : "Describe your question or request. For a privacy request, identify the right you want to exercise."
+              : values.inquiryType === "privacy"
+                ? "For example, I want to withdraw consent for usage analytics."
+                : "Describe your question or request."
           }
         />
       </label>

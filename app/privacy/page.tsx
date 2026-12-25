@@ -1,30 +1,36 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage } from "../legal";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy policy for LofiRain.",
+  description: "How LofiRain handles listening history, optional analytics, Screen Time, and requests about your data.",
 };
 
 export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="September 24, 2026"
-      intro="This Privacy Policy explains how LofiRain LLC collects, uses, discloses, and retains information when you use the LofiRain app, lofirain.io, or contact us."
+      updated="December 25, 2026"
+      intro="Learn what stays on your device, what LofiRain LLC receives when you use our apps or website, and how to make a privacy request."
     >
+      <p>
+        <Link href="#usage">Usage data choices</Link> ·{" "}
+        <Link href="#account">Account and data deletion</Link> ·{" "}
+        <Link href="/privacy/request">Send a privacy request</Link>
+      </p>
       <h2>1. Scope and responsible company</h2>
       <p>
         LofiRain LLC (“LofiRain,” “we,” “us,” or “our”) is responsible for the
         practices described in this Policy. This Policy applies to the LofiRain
-        mobile application, lofirain.io, and requests you submit to us
+        iPhone and Mac apps, lofirain.io, and requests you submit to us
         (collectively, the “Service”). It does not govern third-party services
         that have their own privacy policies, including Apple and websites
         linked from our music credits.
       </p>
 
       <h2>2. Information we collect</h2>
-      <p>We collect the following limited categories of information:</p>
+      <p>The information we handle depends on how you use LofiRain.</p>
       <ul>
         <li>
           <strong>Information you submit.</strong> If you contact us or submit a
@@ -40,13 +46,21 @@ export default function PrivacyPage() {
           and troubleshoot the website.
         </li>
         <li>
-          <strong>On-device app data.</strong> The app stores preferences and
-          operational data on your device, such as your selected companion,
-          listening mode, timer, ambient sound, playback settings, progress, and
-          downloaded or cached audio.
+          <strong>On your device.</strong> The apps save listening history and
+          preferences such as the cloud, activity, timer, ambient mix, volumes,
+          and visuals. They also store downloaded or cached audio. In versions
+          with endless music, the app generates the music on your device.
         </li>
         <li>
-          <strong>Account information.</strong> An account is optional. If you
+          <strong>Screen Time on iPhone.</strong> Where app blocking is
+          available, it requires your permission. Apple’s Screen Time controls
+          temporarily restrict access to eligible apps during a session.
+          LofiRain manages this on your device. We do not collect a list of
+          apps you open or try to open. You can turn blocking off, pause, or
+          end the session to lift the restriction.
+        </li>
+        <li>
+          <strong>Account information.</strong> You can listen as a guest on iPhone. If you
           create one, we receive the email address you sign up with, or, if you
           use Sign in with Apple, the email address Apple shares with us (which
           may be a private relay address), along with an account identifier. If
@@ -54,39 +68,37 @@ export default function PrivacyPage() {
           provider and we do not see it.
         </li>
         <li>
-          <strong>Synced progress.</strong> If you are signed in, we store your
-          progress so it can follow you between devices: your selected
-          companion, scene, and listening mode; the companions, visualizers, and
-          backgrounds you have unlocked; and a record of your completed timers
-          and listening sessions, including their start and end times, length,
-          companion, and listening mode.
+          <strong>Account sync.</strong> Signing in on iPhone can merge progress
+          saved as a guest with your account. We store synced settings, earned
+          items, timer records, and listening history. A session record can
+          include start and end times, duration, cloud, and activity. Earlier
+          versions may also have saved custom cloud names or outfits. We do
+          not display your listening history to other listeners.
         </li>
         <li>
-          <strong>App usage events.</strong> The app records how its features
-          are used, such as app opens, onboarding steps, playback and timer
-          starts and stops, companion and visualizer changes, unlocks, and
-          subscription screen and purchase events. Each event includes its time,
-          your app version and build, operating system version, device language
-          and region setting, and whether you have Premium. If you are not
-          signed in, events are linked to a random identifier created for this
-          purpose, not to your name or email. If you are signed in, events are
-          linked to your account. Events never include text you type.
+          <strong>App usage data.</strong> Depending on your version and{" "}
+          <Link href="#usage">sharing choice</Link>, we receive events such as
+          app opens, onboarding progress and goals, sound previews, cloud and
+          visualizer selections, session starts and stops, listening time,
+          and visits to subscription screens. Events can include a timestamp,
+          visit identifier, app version and build, operating system version,
+          language, and Premium status. We do not include typed text in these
+          events.
         </li>
         <li>
-          <strong>Subscription and purchase information.</strong> Premium is
-          sold through Apple’s App Store, and Apple processes your payment. The
-          app checks your subscription with Apple on your device. We receive
-          which plan you chose, whether a purchase or restore was started,
-          completed, cancelled, or failed, and whether Premium is active. We do
-          not receive your name, Apple Account password, billing address, or
-          payment-card details from Apple. For Mac access, we store verified
-          subscription transaction identifiers, expiry and revocation status
-          linked to your LofiRain account.
+          <strong>Subscriptions.</strong> Apple processes App Store purchases.
+          We check your subscription to provide Premium. For Mac access, we
+          store verified transaction identifiers, expiration dates, and
+          revocation status linked to your LofiRain account. Usage events can
+          also tell us which plan you selected and whether a purchase or
+          restore started, succeeded, was canceled, or failed. Apple does not
+          send us your payment card details or Apple Account password.
         </li>
         <li>
-          <strong>Reminders.</strong> If you turn on reminders, the app
-          schedules them on your device. We record only whether you allowed
-          notifications.
+          <strong>Reminders.</strong> Your device schedules notifications.
+          Usage events can include your notification permission choice and
+          whether you opened a reminder, started a session from it, or snoozed
+          it.
         </li>
         <li>
           <strong>Information from service providers.</strong> We may receive
@@ -106,44 +118,25 @@ export default function PrivacyPage() {
       </p>
 
       <h2>3. How we use information</h2>
-      <p>We use information only as reasonably necessary to:</p>
-      <ul>
-        <li>provide, operate, maintain, and secure the Service;</li>
-        <li>save app settings and provide requested playback functions;</li>
-        <li>
-          create and maintain your account and sync your progress across your
-          devices;
-        </li>
-        <li>provide Premium and confirm your subscription status;</li>
-        <li>
-          understand how features are used so we can fix problems and improve
-          the app;
-        </li>
-        <li>
-          receive, verify, investigate, and respond to support, privacy,
-          copyright, and other rights-holder requests;
-        </li>
-        <li>
-          detect, prevent, and troubleshoot misuse, fraud, and security issues;
-        </li>
-        <li>comply with law and enforce our agreements; and</li>
-        <li>
-          create aggregated or de-identified information that cannot reasonably
-          be linked to you.
-        </li>
-      </ul>
+      <p>
+        We use information to run and protect the Service, save settings and
+        listening history, sync progress, verify Premium access, and respond
+        to support, privacy, and copyright requests. Usage data helps us
+        understand which features people use, troubleshoot problems, and
+        improve the apps. We may create aggregate or de-identified reports.
+        We also use information to prevent fraud, comply with law, protect
+        rights, and enforce our agreements.
+      </p>
 
       <h2>4. How we disclose information</h2>
-      <p>We may disclose information in these limited circumstances:</p>
+      <p>We disclose information in the following circumstances.</p>
       <ul>
         <li>
-          <strong>Service providers.</strong> Vendors may process information on
-          our behalf to provide hosting, security, email delivery, and related
-          infrastructure. These currently include Supabase for accounts, synced
-          progress, app usage events, and audio hosting; Vercel for website
-          hosting; and Resend for delivery of submitted requests. Apple provides
-          Sign in with Apple and processes App Store purchases under its own
-          privacy policy.
+          <strong>Service providers.</strong> Supabase provides authentication,
+          progress sync, Premium verification, app usage data storage, and audio
+          hosting. Vercel hosts the website. Resend delivers messages you send
+          through our forms. Apple provides Sign in with Apple and processes
+          App Store purchases under its own privacy policy.
         </li>
         <li>
           <strong>Legal and safety reasons.</strong> We may disclose information
@@ -169,37 +162,56 @@ export default function PrivacyPage() {
         not offer financial incentives for personal information.
       </p>
 
-      <h2>5. Cookies, analytics, and tracking choices</h2>
+      <h2 id="usage">5. Usage data choices and tracking</h2>
       <p>
-        We do not currently use advertising cookies or third-party advertising
-        analytics on lofirain.io. Our infrastructure providers may use essential
-        technologies or server logs to deliver, secure, and diagnose the
-        website. In the app, we record the usage events described in Section 2
-        using our own tools. The app does not include third-party advertising or
-        analytics SDKs, and we do not track you across other companies’ apps or
-        websites. Browser “Do Not Track” signals are not standardized; the
-        website does not respond differently to them because we do not currently
-        track visitors across unaffiliated websites. Because we do not sell or
-        share personal information for cross-context behavioral advertising, a
-        Global Privacy Control signal does not change the current experience. We
-        will honor legally recognized opt-out signals if our practices change in
-        a way that makes them applicable.
+        When you see <strong>Share usage data?</strong> during iPhone setup,
+        optional analytics stay off until you choose to share. Choosing{" "}
+        <strong>Don’t share</strong> gives you the same app features. The app
+        saves your choice on that device. It also honors a previously saved
+        choice. Older versions without this question may send usage events
+        automatically or offer a switch in Settings.
+      </p>
+      <p>
+        If you share usage data as a guest, we use a random identifier for
+        that activity. When you sign in, we can link earlier guest events to
+        your account. Signed-in events are associated with your account.
+        Account sync, subscription verification, and local listening history
+        work independently of optional analytics.
+      </p>
+      <p>
+        To withdraw consent, use the sharing switch if your version has one.
+        Versions with the one-time onboarding choice have no in-app switch.
+        You can <Link href="/privacy/request">request withdrawal of consent</Link>{" "}
+        or ask us to delete earlier events. Tell us if you used the app as a
+        guest. Without an account, we may be unable to match a random
+        identifier to you. Sending a request does not change the setting on
+        your device.
+      </p>
+      <p>
+        Our website does not use advertising cookies. The apps do not include
+        third-party advertising or analytics SDKs. We do not track you across
+        other companies’ apps or websites.
+        Our website providers may use essential technologies and server logs
+        for delivery, security, and diagnostics. We do not sell personal
+        information or share it for cross-context behavioral advertising, so
+        Do Not Track and Global Privacy Control signals do not change how we
+        use your information. We honor applicable opt-out requirements.
       </p>
 
       <h2>6. Retention</h2>
       <p>
-        We retain personal information only for as long as reasonably necessary
-        for the purposes described above, including to respond to requests, keep
-        appropriate records of rights-holder matters, maintain security, resolve
-        disputes, enforce agreements, and satisfy legal obligations. Retention
-        periods depend on the information and context. Account information and
-        synced progress are kept while your account is active. App usage events
-        are kept to understand how the app is used over time. Random identifiers
-        for devices that never sent any events are removed after 30 days.
-        Service providers retain technical logs under their own documented
-        schedules. On-device preferences and cached audio generally remain until
-        you change settings, clear app data, or delete the app, subject to
-        device backup behavior controlled by you or your platform provider.
+        On-device data generally stays until you change or remove it. Device
+        backups can retain copies. We keep account records and synced progress
+        while your account is active. Deactivation stops access but leaves
+        server records in place. You can{" "}
+        <Link href="/privacy/request">request deletion</Link>.
+      </p>
+      <p>
+        We keep usage events as needed to evaluate feature use and trends over
+        time. We retain support, rights, transaction, and security records as
+        needed to resolve requests and disputes, verify access, protect the
+        Service, or meet legal obligations. Our providers keep technical logs
+        under their own retention schedules.
       </p>
 
       <h2>7. Security</h2>
@@ -215,27 +227,27 @@ export default function PrivacyPage() {
       <p>
         Depending on where you live and subject to legal exceptions, you may
         have rights to request access to, correction of, or deletion of your
-        personal information; obtain a portable copy; restrict or object to
-        certain processing; withdraw consent; or appeal a denied request. You
-        may also have the right not to receive discriminatory treatment for
-        exercising a privacy right.
+        personal information, obtain a portable copy, restrict or object to
+        certain processing, withdraw consent, or appeal a denied request. You
+        may also have the right to exercise these rights without discrimination.
       </p>
       <p>
-        To make a request, use our <a href="/takedown">contact form</a> and
-        state that the message is a privacy request. Describe the right you wish
-        to exercise. We may ask for information reasonably necessary to verify
-        your identity and authority. An authorized agent may submit a request
-        where permitted by law, but we may require proof of authorization and
-        direct verification from you. We will respond within the time required
-        by applicable law. You may update or remove on-device app data using app
-        or device controls or by deleting the app.
+        Use our <Link href="/privacy/request">privacy request form</Link> to
+        tell us what you want to do. We may ask for information reasonably
+        necessary to verify your identity or authority. Where authorized
+        agents are permitted, we may ask for proof of authorization and
+        direct verification from you. We respond within the time required by
+        applicable law.
       </p>
-      <p>
-        If you have an account, you can sign out or deactivate it from the app’s
-        Settings. Deactivation is permanent: it stops sign-in and sync for that
-        account. To have your account information, synced progress, or app usage
-        events deleted, send a privacy request through the contact form using
-        the email address on the account.
+      <p id="account">
+        <strong>Account and data deletion.</strong> On iPhone, Deactivate
+        Account in Settings permanently stops sign-in and sync. Some Mac
+        versions label this action Delete Account. Both actions deactivate
+        the account and leave server records in place. To request deletion of
+        your account, synced history, or usage events, use the{" "}
+        <Link href="/privacy/request">privacy request form</Link> with your
+        account email if you have one. Manage or cancel your subscription
+        separately through Apple.
       </p>
 
       <h2>9. California disclosures</h2>
@@ -269,10 +281,11 @@ export default function PrivacyPage() {
         If data-protection law in the European Economic Area, United Kingdom, or
         Switzerland applies, LofiRain LLC is the controller of personal
         information described in this Policy. We process information as needed
-        to provide the Service and respond to your requests; for our legitimate
-        interests in securing, maintaining, and improving the Service and
-        protecting legal rights; to comply with legal obligations; and with
-        consent where required. You may object to processing based on legitimate
+        to provide the Service and respond to your requests, for our legitimate
+        interests in securing and maintaining the Service and protecting legal
+        rights, to comply with legal obligations, and with consent where
+        required. We rely on your consent for optional analytics when you
+        choose to share. You may object to processing based on legitimate
         interests, request restriction or portability, withdraw consent without
         affecting earlier processing, and lodge a complaint with your local
         data-protection authority. Information transferred outside your country
@@ -311,9 +324,8 @@ export default function PrivacyPage() {
 
       <h2>14. Contact</h2>
       <p>
-        For privacy questions, complaints, or rights requests, use our{" "}
-        <a href="/takedown">contact form</a> and state clearly that your message
-        concerns privacy rather than a music takedown request.
+        For privacy questions, complaints, or rights requests, contact LofiRain
+        LLC through our <Link href="/privacy/request">privacy request form</Link>.
       </p>
     </LegalPage>
   );
