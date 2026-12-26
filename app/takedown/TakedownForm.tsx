@@ -129,7 +129,7 @@ export function TakedownForm({ privacyOnly = false }: { privacyOnly?: boolean })
               />
             </label>
             <label>
-              Song title
+              Sample, song or work title
               <input
                 required
                 value={values.trackTitle}
@@ -139,7 +139,7 @@ export function TakedownForm({ privacyOnly = false }: { privacyOnly?: boolean })
           </div>
 
           <label>
-            Source page or track link, if known
+            Link to the original work, if known
             <input
               value={values.sourceUrl}
               onChange={(event) => updateValue("sourceUrl", event.target.value)}
@@ -175,7 +175,7 @@ export function TakedownForm({ privacyOnly = false }: { privacyOnly?: boolean })
           onChange={(event) => updateValue("details", event.target.value)}
           placeholder={
             values.inquiryType === "takedown"
-              ? "Tell us which track should be reviewed or removed and why."
+              ? "Describe the recording or work, where you heard it in LofiRain and why you want us to review it."
               : values.inquiryType === "privacy"
                 ? "For example, I want to withdraw consent for usage analytics."
                 : "Describe your question or request."

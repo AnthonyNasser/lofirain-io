@@ -87,7 +87,7 @@ export async function POST(request: Request) {
     ...(inquiryType === "takedown"
       ? [
           `Artist name: ${clean(payload.artistName)}`,
-          `Track title: ${clean(payload.trackTitle)}`,
+          `Sample, song or work title: ${clean(payload.trackTitle)}`,
           `Source/link: ${clean(payload.sourceUrl) || "Not provided"}`,
           `Relationship to work: ${clean(payload.relationship)}`,
         ]

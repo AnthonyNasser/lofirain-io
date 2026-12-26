@@ -6,10 +6,9 @@ import { useState } from "react";
 import { APP_STORE_URL } from "../appStore";
 
 const links = [
-  { href: "/music-credits", label: "Music credits" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
-  { href: "/takedown", label: "Contact" },
+  { href: "#musicians", label: "Musicians" },
+  { href: "#features", label: "Features" },
+  { href: "#premium", label: "Premium" },
 ];
 
 export default function HomeNav() {
@@ -18,7 +17,7 @@ export default function HomeNav() {
   return (
     <nav className="site-nav" aria-label="Main">
       <Link href="/" className="wordmark">
-        <Image src="/ios-1.9/icon.png" alt="" width={34} height={34} />
+        <Image src="/ios-2.0/icon.png" alt="" width={34} height={34} />
         LofiRain
       </Link>
 

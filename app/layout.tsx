@@ -11,11 +11,11 @@ const figtree = Figtree({
 
 export const metadata: Metadata = {
   title: {
-    default: "LofiRain | Lofi music and focus timer for iPhone",
+    default: "LofiRain | Endless lo-fi and a focus timer for iPhone",
     template: "%s | LofiRain",
   },
   description:
-    "Tap a session to start lofi music, ambient sounds, and a focus timer with built-in breaks. Choose from ten sessions or customize your own.",
+    "Preview LofiRain 2.0 on iPhone. Five cloud musicians compose endless lo-fi as you listen. Add ambient sounds, block distractions and see your listening history.",
 };
 
 export const viewport: Viewport = {

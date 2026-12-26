@@ -45,9 +45,11 @@ authenticated page.
 
 To update it, replace `public/downloads/mac/lofirain-mac.zip` with the tested
 Release archive from the sibling app's versioned folder under `output/mac-build/`, update
-the displayed version if needed, and publish. The current archive contains the
-Apple silicon build for macOS 14+, version 1.9. It is development-signed and not
-notarized; installation guidance is included on the page.
+the displayed version if needed, and publish. The current archive contains
+2.0 (10) for Apple silicon on macOS 14 or later. It is development-signed.
+The page includes installation guidance and a notarization notice.
+
+## Earlier Mac releases
 
 Version 1.6.1 prefetches the next five queued songs and prepares the next player
 while music is playing, so cached song changes do not wait on a download.

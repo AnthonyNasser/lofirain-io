@@ -10,7 +10,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      updated="September 24, 2026"
+      updated="December 25, 2026"
       intro="These Terms are a binding agreement between you and LofiRain LLC governing your use of the LofiRain app, lofirain.io, and related services."
     >
       <h2>1. Acceptance and eligibility</h2>
@@ -57,18 +57,19 @@ export default function TermsPage() {
         to give accurate information, keep your sign-in credentials secure, and
         tell us through our <a href="/takedown">contact form</a> if you believe
         your account has been used without your permission. You are responsible
-        for activity under your account. You can deactivate your account in the
-        app’s Settings. Deactivation is permanent and does not cancel a Premium
-        subscription, which is managed by Apple as described below.
+        for activity under your account. In LofiRain 2.0 on iPhone, you can
+        delete your account in Settings under Account. Earlier versions may
+        only offer deactivation. Neither action cancels a Premium subscription,
+        which is managed by Apple as described below.
       </p>
 
       <h2>5. Premium subscriptions</h2>
       <p>
         LofiRain Premium is an optional, auto-renewing subscription sold
-        through Apple’s App Store. Premium unlocks every companion, visualizer,
-        and background in the app at once, including content that is only
-        available with Premium, such as Purrple Cat. The core app remains usable
-        without Premium.
+        through Apple’s App Store. In LofiRain 2.0, Premium includes all
+        five musicians, illustrated backgrounds, sound mixing and access to
+        LofiRain for Mac. You can use the core iPhone features without Premium.
+        Features vary by version.
       </p>
       <ul>
         <li>
@@ -98,8 +99,8 @@ export default function TermsPage() {
           subscription at any time in your device’s Settings under your Apple
           Account, then Subscriptions, or in the App Store. Cancellation takes
           effect at the end of the current billing period, and you keep Premium
-          until then. Deleting the app, signing out, or deactivating your Lofi
-          Rain account does not cancel your subscription.
+          until then. Your subscription continues if you sign out, remove the app,
+          deactivate your account or delete your account.
         </li>
         <li>
           <strong>Refunds.</strong> Apple processes all payments, and refund
@@ -118,8 +119,9 @@ export default function TermsPage() {
         <li>
           <strong>When Premium ends.</strong> If your subscription ends, lapses,
           or is refunded, content that is only available through Premium is no
-          longer available to you. Companions, visualizers, and backgrounds you
-          earned by listening stay unlocked.
+          longer available to you. In versions with listening rewards,
+          companions, visualizers and backgrounds you earned by listening
+          stay unlocked.
         </li>
         <li>
           <strong>Restoring purchases.</strong> You can restore an active
@@ -165,14 +167,12 @@ export default function TermsPage() {
 
       <h2>7. Music and third-party rights</h2>
       <p>
-        The catalog includes original music created for the Service and music
-        obtained from third-party source listings, including Free Stock Music
-        and Purrple Cat, which may be made available under Creative Commons
-        licenses such as CC BY 3.0 and CC BY-SA 3.0. The applicable source and
-        license details are identified in the app metadata and on our{" "}
-        <a href="/music-credits">music credits</a>
-        page. Those third-party licenses, not these Terms, govern rights granted
-        directly by a rights holder in a particular track.
+        LofiRain 2.0 composes music on your device using instrument samples.
+        Earlier versions include recorded tracks from sources such as Free
+        Stock Music and Purrple Cat under licenses including CC BY 3.0 and
+        CC BY-SA 3.0. Our <a href="/music-credits">music credits</a> page lists
+        sample sources and track licenses. The applicable third-party license
+        governs any rights granted directly by a rights holder in a recording.
       </p>
       <p>
         Artists and other rights holders retain ownership of their works.

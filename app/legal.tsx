@@ -11,7 +11,7 @@ type LegalPageProps = {
 export function LegalHomeLink() {
   return (
     <Link href="/" className="wordmark">
-      <Image src="/ios-1.9/icon.png" alt="" width={30} height={30} />
+      <Image src="/ios-2.0/icon.png" alt="" width={30} height={30} />
       LofiRain
     </Link>
   );

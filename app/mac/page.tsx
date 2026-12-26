@@ -31,16 +31,14 @@ export default function MacDownloadPage() {
           <p className="mt-6 text-sm font-bold uppercase tracking-widest text-ink/60">
             Mac preview
           </p>
-          <h1 className="section-title mt-4">Five clouds. Endless lo-fi.</h1>
+          <h1 className="section-title mt-4">Endless lo-fi in your menu bar.</h1>
           <p className="lede mt-6">
-            Click a cloud in your menu bar and it starts composing music
-            on your Mac. Each musician has a different sound, from Kumo’s
-            lo-fi jazz to Neo’s late-night beats.
+            Pick one of five cloud musicians to start a live set on your Mac.
+            Settle into Kumo’s lo-fi jazz or work late with Neo’s beats.
           </p>
           <p className="mt-4 text-base text-ink/70">
-            Set the tempo, mix in rain or pink noise, and watch the artwork
-            move to the beat. Start a focus timer or listen for as long as
-            you like.
+            Adjust the tempo and mix in rain or pink noise. Pin the focus
+            window beside your work, or keep just the timer in the menu bar.
           </p>
           <a
             href="/downloads/mac/lofirain-mac.zip"

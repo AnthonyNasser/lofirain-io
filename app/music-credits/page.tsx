@@ -6,7 +6,7 @@ import { retiredTracks, tracks, type MusicCredit } from "./tracks";
 export const metadata: Metadata = {
   title: "Music credits",
   description:
-    "Artist attribution, Creative Commons licenses, and original source pages for the licensed music in LofiRain.",
+    "Explore the instrument samples behind LofiRain 2.0 and the artists, sources and licenses for music in earlier versions.",
   alternates: { canonical: "https://lofirain.io/music-credits" },
 };
 
@@ -19,21 +19,45 @@ export default function MusicCredits() {
         <header className="mt-14 border-b border-ink/15 pb-8">
           <h1 className="section-title">Music credits</h1>
           <p className="lede mt-5">
-            Purrple Cat’s playlist in LofiRain is Creative Commons music. Each
-            track below lists its credited artist, license, and original source
-            page. The other clouds play original music made for LofiRain.
+            In LofiRain 2.0, each musician composes on your device. The app
+            builds melodies, chords and rhythms from individual notes and
+            drum hits as you listen.
           </p>
-          <p className="legal-meta mt-4">{tracks.length} tracks</p>
         </header>
 
-        <CreditList credits={tracks} />
+        <section className="mt-10" aria-labelledby="instruments-title">
+          <h2 id="instruments-title" className="text-2xl font-extrabold tracking-tight">
+            The instruments in 2.0
+          </h2>
+          <p className="mt-3 max-w-2xl text-ink/70">
+            We tuned and shaped recordings from four CC0 sample libraries
+            to create the sounds of the five cloud musicians.
+          </p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            <li><a className="text-link" href="https://github.com/facebookincubator/Meta-open-sound">Meta Open Sound</a></li>
+            <li><a className="text-link" href="https://github.com/sfzinstruments/karoryfer.swirly-drums">Karoryfer Swirly Drums</a></li>
+            <li><a className="text-link" href="https://github.com/sfzinstruments/virtuosity_drums">Virtuosity Drums</a></li>
+            <li><a className="text-link" href="https://github.com/sgossner/VSCO-2-CE">Versilian Studios VSCO 2 Community Edition</a></li>
+          </ul>
+        </section>
+
+        <section className="mt-16" aria-labelledby="playlist-title">
+          <h2 id="playlist-title" className="text-2xl font-extrabold tracking-tight">
+            Purrple Cat in LofiRain 1.9
+          </h2>
+          <p className="mt-3 max-w-2xl text-ink/70">
+            These {tracks.length} tracks appeared in the Purrple Cat playlist.
+            Each credit includes the artist, license and original source.
+          </p>
+          <CreditList credits={tracks} />
+        </section>
 
         <section className="mt-16" aria-labelledby="retired-title">
           <h2
             id="retired-title"
             className="text-2xl font-extrabold tracking-tight"
           >
-            Previously in LofiRain
+            Earlier playlists
           </h2>
           <p className="mt-3 max-w-2xl text-ink/70">
             These tracks were in earlier versions of the app.
@@ -43,7 +67,7 @@ export default function MusicCredits() {
 
         <div className="mt-12 border-t border-ink/15 pt-8 pb-16 text-ink/70">
           <p>
-            If you’re an artist or rights holder and want a track reviewed or
+            If you’re an artist or rights holder and want a recording reviewed or
             removed,{" "}
             <Link href="/takedown" className="text-link">
               request a takedown
