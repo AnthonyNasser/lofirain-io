@@ -21,8 +21,10 @@ export default function PrivacyRequestPage() {
         leave out passwords, payment details, and medical information.
       </p>
       <p>
-        We review requests privately. Sending this form does not change
-        settings on your device. <Link href="/privacy">Read the privacy policy</Link>.
+        In LofiRain 2.0 on iPhone, you can stop sharing usage data under
+        Settings → Privacy or delete a signed-in account under Settings →
+        Account. We review requests here privately. Sending this form does
+        not change settings on your device. <Link href="/privacy">Read the privacy policy</Link>.
       </p>
       <TakedownForm privacyOnly />
     </LegalPage>
