@@ -179,8 +179,10 @@ export default function PrivacyPage() {
         work independently of optional analytics.
       </p>
       <p>
-        To withdraw consent, use the sharing switch if your version has one.
-        Versions with the one-time onboarding choice have no in-app switch.
+        In LofiRain 2.0 on iPhone, open Settings, choose Privacy and turn off
+        Share usage data. This stops optional analytics and clears unsent
+        events on that device. You keep your listening history. Some older
+        releases offer a sharing switch in Settings and some only ask once.
         You can <Link href="/privacy/request">request withdrawal of consent</Link>{" "}
         or ask us to delete earlier events. Tell us if you used the app as a
         guest. Without an account, we may be unable to match a random
@@ -202,8 +204,11 @@ export default function PrivacyPage() {
       <p>
         On-device data generally stays until you change or remove it. Device
         backups can retain copies. We keep account records and synced progress
-        while your account is active. Deactivation stops access but leaves
-        server records in place. You can{" "}
+        while your account is active. Deleting your account removes synced
+        progress, usage events recorded while signed in, and links to earlier
+        guest activity. Earlier guest events may remain under a random
+        identifier. Deactivation stops access but leaves server records in
+        place. You can{" "}
         <Link href="/privacy/request">request deletion</Link>.
       </p>
       <p>
@@ -240,11 +245,12 @@ export default function PrivacyPage() {
         applicable law.
       </p>
       <p id="account">
-        <strong>Account and data deletion.</strong> On iPhone, Deactivate
-        Account in Settings permanently stops sign-in and sync. Some Mac
-        versions label this action Delete Account. Both actions deactivate
-        the account and leave server records in place. To request deletion of
-        your account, synced history, or usage events, use the{" "}
+        <strong>Account and data deletion.</strong> On iPhone with LofiRain 2.0, open
+        Settings, look under Account and choose Delete Account. Confirm to
+        permanently delete your account and its synced data. Earlier iPhone
+        versions and some Mac versions only deactivate accounts, even if the
+        Mac button says Delete Account.
+        If you can’t sign in or want help deleting your data, use the{" "}
         <Link href="/privacy/request">privacy request form</Link> with your
         account email if you have one. Manage or cancel your subscription
         separately through Apple.
